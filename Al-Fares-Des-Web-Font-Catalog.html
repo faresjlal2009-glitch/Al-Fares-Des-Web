@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Al-Fares Des Web | دليل المصمم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+:root{--bg:#111112;--panel:#1b1b1e;--panel2:#252528;--text:#f5f4f2;--muted:#a6a4a5;--accent:#f95c4b;--line:#343438;--radius:17px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Cairo","Arial",sans-serif;line-height:1.65}button,input,select{font:inherit}button{cursor:pointer;border:0}
+.layout{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{position:sticky;top:0;height:100vh;background:#151516;border-left:1px solid var(--line);padding:24px 17px}.logo{font-weight:900;direction:ltr;text-align:right;letter-spacing:.5px;font-size:20px}.logo span{color:var(--accent)}.sub{font-size:12px;color:var(--muted);margin:4px 0 25px}.nav{display:grid;gap:7px}.nav button{background:transparent;color:var(--muted);text-align:right;padding:11px 13px;border-radius:11px}.nav button.active,.nav button:hover{background:var(--panel2);color:var(--text)}.nav button.active{border-right:3px solid var(--accent)}.sidehint{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px;color:var(--muted);font-size:12px}
+main{padding:30px;max-width:1500px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:26px}.eyebrow{font-size:11px;color:var(--accent);letter-spacing:1px;font-weight:800}.top h1{font-size:clamp(24px,3vw,36px);margin:3px 0}.top p{color:var(--muted);font-size:13px;margin:0}.search{width:min(310px,100%);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--text);outline:0}.search:focus{border-color:var(--accent)}
+.section{display:none}.section.active{display:block}.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:17px}.head h2{margin:0;font-size:22px}.head p{margin:3px 0 0;color:var(--muted);font-size:13px}.tip{background:var(--panel);border:1px solid var(--line);padding:13px 15px;border-radius:13px;color:var(--muted);font-size:13px;margin-bottom:17px}.tip strong{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px;min-width:0}.swatches{display:flex;height:128px;border-radius:11px;overflow:hidden;margin-bottom:12px}.swatch{flex:1;display:flex;align-items:end;justify-content:center;padding:7px 2px;font-size:10px;font-weight:800;writing-mode:vertical-rl;cursor:pointer;transition:flex .18s}.swatch:hover{flex:1.4}.titleline{display:flex;justify-content:space-between;align-items:center;gap:8px}.titleline h3{margin:0;font-size:15px}.tag{font-size:10px;color:var(--accent);background:#f95c4b18;border-radius:30px;padding:4px 8px;white-space:nowrap}.meta{font-size:12px;color:var(--muted);margin:7px 0 11px}.btn{background:var(--accent);color:#171616;font-weight:800;padding:9px 12px;border-radius:9px;font-size:12px;width:100%}.filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}.filters button{background:var(--panel2);color:var(--muted);padding:7px 11px;border-radius:20px;font-size:12px}.filters button.active{background:var(--accent);color:#171616;font-weight:800}.counter{color:var(--muted);font-size:12px}.fontgrid,.pairgrid,.catgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.sample{font-size:27px;line-height:1.55;margin:12px 0;overflow-wrap:anywhere}.fonttop{display:flex;align-items:center;justify-content:space-between;gap:8px}.fonttop h3{font-size:15px;margin:0}.fonttop select{max-width:130px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px;font-size:11px}.preview{background:#f4f0e8;color:#222;padding:20px;border-radius:11px;min-height:145px;margin-bottom:12px}.preview h3{font-size:25px;margin:0 0 7px}.preview p{margin:0;font-size:14px}.category{min-height:155px;display:flex;flex-direction:column;justify-content:space-between}.category .emoji{font-size:27px}.category p{font-size:12px;color:var(--muted);margin:5px 0 12px}.category button{background:var(--panel2);color:var(--text);border-radius:9px;padding:8px 11px;font-size:12px;align-self:start}.pager{display:flex;justify-content:center;gap:8px;margin:20px 0}.pager button{background:var(--panel2);color:var(--text);padding:8px 14px;border-radius:9px}.pager button:disabled{opacity:.35;cursor:default}.toast{position:fixed;bottom:20px;left:20px;background:#f4f0e8;color:#171616;padding:10px 15px;border-radius:10px;font-size:12px;font-weight:800;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}footer{margin-top:30px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:205px 1fr}main{padding:22px}}
+@media(max-width:720px){.layout{display:block}.side{position:relative;height:auto;border:0;border-bottom:1px solid var(--line);padding:15px}.sub{margin-bottom:12px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.sidehint{display:none}main{padding:18px 13px}.top{display:block}.search{width:100%;margin-top:14px}.grid,.fontgrid,.pairgrid,.catgrid{grid-template-columns:1fr}.head{align-items:start;flex-direction:column}}
+.category-detail{margin-top:22px;border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--panel)}.category-detail h3{margin:0 0 8px}.detail-palettes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.detail-palette{background:var(--panel2);padding:12px;border-radius:12px}.detail-palette .bars{display:flex;height:76px;border-radius:8px;overflow:hidden;margin-bottom:10px}.detail-palette .bars span{flex:1}.detail-palette code{display:block;font-size:11px;direction:ltr;text-align:left;margin:4px 0}.font-recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.font-rec{background:var(--panel2);padding:13px;border-radius:12px}.font-rec .sample{font-size:24px;margin:8px 0}.category{cursor:default}.category button{margin-top:12px}@media(max-width:850px){.detail-palettes,.font-recs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.detail-palettes,.font-recs{grid-template-columns:1fr}}
+.font-sources{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}.font-source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.font-source{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;flex-direction:column;gap:8px}.font-source h3{margin:4px 0 0;font-size:20px;direction:ltr;text-align:right}.font-source p{margin:0;color:var(--muted);font-size:13px}.font-source .license-note{font-size:12px;color:#d8b5ae}.font-source .source-link{margin-top:auto;text-align:center;text-decoration:none;display:block;padding:10px 12px}.font-source .tag{align-self:flex-start}@media(max-width:1000px){.font-source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.font-source-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="side"><div class="logo">AL-FARES <span>DES WEB</span></div><div class="sub">مكتبة أدوات ومراجع المصمم</div>
+<nav class="nav">
+<button class="active" data-view="colors">🎨 مكتبة الألوان</button><button data-view="fonts">🔤 مكتبة الخطوط</button><button data-view="pairs">✍️ تنسيق الخطوط</button><button data-view="uses">🧩 حسب نوع التصميم</button>
+</nav><div class="sidehint">مرجع سريع لاختيار ألوان وخطوط مناسبة لمشاريعك. اضغط على اللون أو الكود لنسخه.</div></aside>
+<main><header class="top"><div><div class="eyebrow">YOUR CREATIVE RESOURCE</div><h1>اختيارات ذكية لتصميم أقوى</h1><p>لوحات ألوان، خطوط عربية وإنجليزية، وتنسيقات جاهزة.</p></div><input class="search" id="search" placeholder="ابحث في المكتبة..." type="search"></header>
+<section class="section active" id="colors"><div class="head"><div><h2>مكتبة الألوان</h2><p>لوحات 60-30-10 مولّدة من قواعد تناغم الألوان.</p></div><span class="counter" id="paletteCount"></span></div>
+<div class="tip"><strong>قاعدة 60 / 30 / 10:</strong> 60% لون أساسي للمساحات الكبيرة، 30% لون ثانوي، و10% لون إبراز للتفاصيل والأزرار. النسبة إرشادية وليست قانونًا ثابتًا.</div>
+<div class="filters" id="paletteFilters"></div><div class="grid" id="paletteGrid"></div><div class="pager"><button id="prev">السابق</button><button id="next">التالي</button></div></section>
+<section class="section" id="fonts"><div class="head"><div><h2>مكتبة الخطوط</h2><p>خطوط عربية وإنجليزية مع معاينة واستخدامات مقترحة.</p></div><span class="counter" id="fontCount"></span></div><div class="tip">مكتبة خطوط Google Fonts المفتوحة المصدر مع تصفية حسب اللغة ونوع الخط، بالإضافة إلى دليل لمصادر خارجية مثل DaFont وFontSpace و1001 Fonts: Sans Serif وSerif وDisplay وHandwriting وMonospace. تعرض أسماء الخطوط ومعاينة فعلية عند الاتصال بالإنترنت، وتدمج العائلة الواحدة بدل تكرارها. هذه مكتبة كبيرة من الخطوط المفتوحة وليست حصرًا لكل الخطوط التجارية الموجودة عالميًا.</div><div class="filters" id="fontFilters"></div><div class="filters" id="fontTypeFilters"></div><div class="tip" id="fontLoadStatus">جاري تحميل فهرس الخطوط المفتوح...</div><div class="fontgrid" id="fontGrid"></div><div class="pager" id="fontPager"><button id="fontPrev">السابق</button><span class="counter" id="fontPageInfo"></span><button id="fontNext">التالي</button></div>
+<section class="font-sources" aria-labelledby="fontSourcesTitle">
+<div class="head"><div><h2 id="fontSourcesTitle">مكتبات خطوط خارجية</h2><p>مصادر إضافية للخطوط العربية واللاتينية، مع معاينات وصفحات الخطوط الأصلية.</p></div><span class="counter">مصادر متنوعة</span></div>
+<div class="tip">الخطوط الموجودة في هذه المواقع لا تُضاف كملفات داخل Al-Fares Des Web تلقائيًا؛ لأن لكل موقع شروطًا مختلفة لاستخدام الخطوط ومعايناتها. افتح المصدر لاستعراض الخط نفسه، وتحقق من ترخيصه قبل استخدامه في تصميم عميل أو مشروع تجاري.</div>
+<div class="font-source-grid">
+<article class="font-source"><span class="tag">إبداعي · عربي ولاتيني</span><h3>DaFont</h3><p>خطوط زخرفية، كتابة يدوية، عناوين، كرتونية وأنماط متنوعة جدًا.</p><p class="license-note">التراخيص متنوعة: شخصي، تجاري، تجريبي وغيرها.</p><a class="btn source-link" href="https://www.dafont.com/" target="_blank" rel="noopener noreferrer">تصفح الخطوط على DaFont ↗</a></article>
+<article class="font-source"><span class="tag">عربي ولاتيني</span><h3>FontSpace</h3><p>مجموعة كبيرة من الخطوط مع معاينات وتصنيفات حسب الأسلوب.</p><p class="license-note">راجع ترخيص كل عائلة خط من صفحة المصمم.</p><a class="btn source-link" href="https://www.fontspace.com/" target="_blank" rel="noopener noreferrer">تصفح FontSpace ↗</a></article>
+<article class="font-source"><span class="tag">عربي ولاتيني</span><h3>1001 Fonts</h3><p>خطوط للبوسترات، الشعارات، العناوين، والكتابة اليدوية.</p><p class="license-note">يوجد تصنيف للاستخدام الشخصي وآخر للتجاري؛ راجع ملف الترخيص.</p><a class="btn source-link" href="https://www.1001fonts.com/" target="_blank" rel="noopener noreferrer">تصفح 1001 Fonts ↗</a></article>
+<article class="font-source"><span class="tag">عربي ولاتيني · مستقل</span><h3>Fontesk</h3><p>خطوط من مصممين مستقلين، منها أنماط حديثة وتجريبية.</p><p class="license-note">قد تختلف شروط الاستخدام من خط لآخر.</p><a class="btn source-link" href="https://fontesk.com/" target="_blank" rel="noopener noreferrer">تصفح Fontesk ↗</a></article>
+<article class="font-source"><span class="tag">لاتيني · تجاري مجاني</span><h3>Font Squirrel</h3><p>مكتبة منتقاة تركّز على الخطوط المتاحة للاستخدام التجاري.</p><p class="license-note">تحقق من الترخيص المرفق قبل التضمين أو إعادة التوزيع.</p><a class="btn source-link" href="https://www.fontsquirrel.com/" target="_blank" rel="noopener noreferrer">تصفح Font Squirrel ↗</a></article>
+<article class="font-source"><span class="tag">احترافي · اشتراك</span><h3>Adobe Fonts</h3><p>مكتبة خطوط احترافية للمشتركين، مناسبة لمشاريع الهوية والتصميم.</p><p class="license-note">تتطلب خطة Adobe مؤهلة، وشروط الاستخدام مرتبطة بالاشتراك.</p><a class="btn source-link" href="https://fonts.adobe.com/" target="_blank" rel="noopener noreferrer">استكشاف Adobe Fonts ↗</a></article>
+<article class="font-source"><span class="tag">عربي</span><h3>Arabic Fonts</h3><p>فهرس متخصص للخطوط العربية، بأشكال متنوعة للعرض والتصميم.</p><p class="license-note">تأكد من حالة الترخيص لكل خط قبل الاستخدام.</p><a class="btn source-link" href="https://arabicfont.net/" target="_blank" rel="noopener noreferrer">تصفح الخطوط العربية ↗</a></article>
+<article class="font-source"><span class="tag">مفتوح المصدر · عربي ولاتيني</span><h3>Google Fonts</h3><p>خطوط ويب مفتوحة المصدر مع معاينة واختبار للنصوص.</p><p class="license-note">راجع صفحة كل عائلة لمعرفة الترخيص ودعم اللغات.</p><a class="btn source-link" href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">تصفح Google Fonts ↗</a></article>
+</div></section></section>
+<section class="section" id="pairs"><div class="head"><div><h2>تنسيق الخطوط</h2><p>تركيبات مختارة للعناوين والنصوص حسب طبيعة التصميم.</p></div></div><div class="pairgrid" id="pairGrid"></div></section>
+<section class="section" id="uses"><div class="head"><div><h2>حسب نوع التصميم</h2><p>ابدأ باتجاه بصري مقترح ثم عدّل حسب شخصية البراند.</p></div></div><div class="catgrid" id="catGrid"></div><div id="categoryDetail" class="category-detail" hidden></div></section>
+<footer>AL-FARES DES WEB · مكتبة مرجعية تعتمد على بيانات خطوط مفتوحة المصدر؛ افحص ترخيص كل عائلة قبل إعادة توزيع ملفات الخطوط.</footer></main></div><div class="toast" id="toast">تم النسخ</div>
+<script>
+const seedPalettes=[
+["Neutral Studio",["#F4F1EA","#B8B0A2","#242424"],"محايد / شركات"],
+["Luxury Gold",["#101010","#3A3430","#C7A76C"],"فاخر / عطور"],
+["Warm Café",["#F4E9D8","#B8794E","#4B2D25"],"مطاعم / كافيه"],
+["Fresh Nature",["#F4F4E8","#A3B18A","#344E41"],"طبيعي / عضوي"],
+["Creative Coral",["#171616","#F95C4B","#F5F4F2"],"إبداعي / سوشيال"],
+["Soft Beauty",["#FFF3F1","#E6A6A0","#795B63"],"تجميل / عناية"],
+["Blue Trust",["#F4F7FB","#4169A1","#172A46"],"شركة / خدمات"],
+["Urban Street",["#ECECEC","#292929","#D6FF00"],"شبابي / ملابس"],
+["Royal Purple",["#F7F2FA","#7655A6","#241539"],"إبداع / فاخر"],
+["Desert Sand",["#F1E3C6","#C58B54","#654321"],"تراث / منتجات"],
+["Ocean Calm",["#EAF4F4","#5D9DA5","#174A54"],"هادئ / بحر"],
+["Sunset Pop",["#FFF0E4","#FF8A5B","#6E2C52"],"حيوي / إعلان"],
+["Forest Luxe",["#E9EEE7","#55745A","#1D3026"],"فاخر / طبيعي"],
+["Mono Editorial",["#F5F5F5","#A0A0A0","#191919"],"تحريري / مجلة"],
+["Candy Play",["#FFF0F7","#F18AB8","#5D3B8C"],"مرح / أطفال"],
+["Industrial",["#E5E5E5","#737373","#D45B35"],"صناعي / تقني"],
+["Mint Tech",["#EFFAF6","#65C7B4","#173D3A"],"تقني / حديث"],
+["Retro Cream",["#F5E6C8","#C56F43","#354B43"],"ريترو / كلاسيكي"],
+["Midnight Neon",["#111827","#4B5563","#A3E635"],"داكن / ألعاب"],
+["Rosewood",["#F5E9E8","#B56B70","#512D38"],"أنثوي / فاخر"]
+];
+const categoryNames=["الكل","شركة","فاخر","مطاعم","طبيعي","إبداعي","شبابي","تقني","هادئ"];
+const featuredFonts=[
+["Cairo","حديث وواضح","واجهات وسوشيال ميديا","arabic",1],["Tajawal","بسيط ومرن","شركات ومواقع","arabic",2],["Rubik","عصري وودود","براندات وإعلانات","arabic",3],["Almarai","مريح للقراءة","مقالات وشركات","arabic",4],["Droid Arabic Kufi","كوفي واضح","عناوين وواجهات","arabic",5],["IBM Plex Sans Arabic","احترافي ومعاصر","تقنية وعروض","arabic",6],["Noto Sans Arabic","محايد ومقروء","واجهات ومحتوى","arabic",7],["Readex Pro","هندسي وعصري","تقنية وبراندات","arabic",8],["Changa","قوي وشبابي","عناوين وألعاب","arabic",9],["Alexandria","حديث وأنيق","هويات وعناوين","arabic",10],["Amiri","كلاسيكي وأدبي","ثقافة وكتب","arabic",11],["Noto Kufi Arabic","متوازن ورسمي","مؤسسات وعناوين","arabic",12],["Noto Naskh Arabic","نسخي تقليدي","قراءة طويلة","arabic",13],["Lalezar","عرضي وملفت","بوسترات وعناوين","arabic",14],["El Messiri","أنيق وذو شخصية","عناوين ثقافية","arabic",15],["Poppins","هندسي وشائع","براندات وسوشيال","latin",1],["Roboto","واضح وشائع","واجهات ومحتوى","latin",2],["Open Sans","مقروء وعملي","مواقع ونصوص","latin",3],["Montserrat","هندسي وعصري","عناوين وهويات","latin",4],["Lato","متوازن","شركات ومحتوى","latin",5],["Inter","حديث للواجهات","تطبيقات وتقنية","latin",6],["Oswald","مكثف وقوي","بوسترات ورياضي","latin",7],["Playfair Display","سيريف أنيق","فاخر ومجلات","latin",8],["Bebas Neue","عريض ومكثف","عناوين وبوسترات","latin",9],["Nunito","مستدير وودود","تعليم وتطبيقات","latin",10],["Manrope","نظيف ومعاصر","تقنية وشركات","latin",11],["DM Sans","بسيط","واجهات وبراندات","latin",12],["Space Grotesk","تقني معاصر","تقنية وهوية","latin",13],["Archivo","قوي وعملي","إعلانات وعناوين","latin",14],["Source Sans 3","مقروء","واجهات ونصوص","latin",15]
+];
+let fonts=featuredFonts.map(f=>[...f]);
+let fontCatalogLoaded=false;
+const pairs=[
+["شركة احترافية","Cairo","Tajawal","عنوان واضح ونص مريح."],["شركة تقنية","Readex Pro","IBM Plex Sans Arabic","طابع هندسي مع قراءة عملية."],["مطعم أو كافيه","Changa","Cairo","عنوان له شخصية ونص واضح."],["فاخر / عطور","Amiri","Tajawal","عنوان كلاسيكي مع نص عصري."],["إعلان شبابي","Changa","Readex Pro","تركيبة قوية للعناوين."],["هوية عربية رسمية","Noto Kufi Arabic","Almarai","مظهر متزن ومقروء."],["براند لاتيني فاخر","Cinzel","Montserrat","عنوان كلاسيكي مع نص حديث."],["مجلة / Editorial","Playfair Display","Inter","تباين بين عنوان تحريري ونص محايد."],["تقنية لاتينية","Space Grotesk","DM Sans","حديث وبسيط."],["بوستر رياضي","Oswald","Roboto","عنوان مكثف ونص سهل."],["منتج لطيف","Baloo Bhaijaan 2","Tajawal","شخصية ودودة ونص عربي واضح."],["تصميم تراثي","Aref Ruqaa","Noto Naskh Arabic","روح كلاسيكية للنصوص العربية."]
+];
+const uses=[
+["☕","كافيهات","هوية دافئة، قائمة مشروبات، بوسترات عروض","Cafe","#3B2418","#D6B58C","#F4E7D3","Cairo","Poppins","دافئ / راقٍ / مريح"],
+["🍽️","مطاعم","تصميم شهّي وواضح للقائمة والعروض","Restaurant","#6D1F22","#E9B44C","#FFF3D6","Changa","Montserrat","جريء / شهي / واضح"],
+["🍰","حلواني ومخبوزات","ألوان ناعمة وصور منتجات جذابة","Bakery","#7A3552","#F2B8C6","#FFF1E7","Lalezar","Nunito","ناعم / مرح / حلو"],
+["🍔","مطاعم وجبات سريعة","تباين قوي وعروض مباشرة","Fast Food","#D62828","#FFC300","#FFF8E7","Changa","Roboto","سريع / قوي / ملفت"],
+["🧋","مشروبات وعصائر","ألوان منعشة وبصرية خفيفة","Juice Bar","#176B4D","#F4C95D","#E9FFF2","Tajawal","Poppins","منعش / شبابي"],
+["🛍️","متاجر إلكترونية","واجهة منظمة وأزرار شراء واضحة","E-Commerce","#172554","#60A5FA","#F8FAFC","Cairo","Inter","موثوق / عملي"],
+["👗","أزياء وملابس","تصميم تحريري ومساحات أنيقة","Fashion","#171717","#BFA06A","#F5F0E8","Alexandria","Montserrat","أنيق / عصري"],
+["👟","ستريت وير","خطوط عريضة وتباين حضري","Streetwear","#171717","#F95C4B","#F4F4F4","Changa","Bebas Neue","جريء / حضري"],
+["💄","تجميل ومكياج","ألوان راقية وتفاصيل ناعمة","Beauty","#6E3148","#E8A9B8","#FFF8F5","Tajawal","Playfair Display","ناعم / فاخر"],
+["🌸","عناية بالبشرة","ألوان نظيفة وهدوء بصري","Skincare","#45665B","#C7D9C5","#F8F5EF","Almarai","Lato","نظيف / طبيعي"],
+["💎","عطور فاخرة","أسود وذهبي أو درجات عميقة","Perfume","#171717","#C7A45D","#F4EBDD","Noto Kufi Arabic","Cormorant Garamond","فاخر / راقٍ"],
+["🏢","شركة ومؤسسة","ثقة وتنظيم ووضوح","Corporate","#172554","#5B8DEF","#F8FAFC","IBM Plex Sans Arabic","Inter","احترافي / موثوق"],
+["🏗️","عقارات","ألوان ثابتة وعناوين قوية","Real Estate","#1E3A34","#B9A27A","#F5F2EA","Cairo","Manrope","رصين / ثابت"],
+["🏥","مركز طبي","ألوان مطمئنة وقراءة سهلة","Medical","#0F766E","#7DD3C7","#F0FDFA","Tajawal","Open Sans","مطمئن / واضح"],
+["🦷","عيادة أسنان","نظافة ومساحات بيضاء","Dental","#126782","#7DD3FC","#F8FCFF","Almarai","Roboto","نظيف / طبي"],
+["🎓","تعليم ودورات","ألوان محفزة وتسلسل واضح","Education","#4F46E5","#FBBF24","#F8FAFC","Cairo","Nunito","تعليمي / محفز"],
+["📚","كتب ومكتبات","ألوان هادئة وتنسيق تحريري","Books","#4B3621","#C7A17A","#F8F1E5","Amiri","Merriweather","ثقافي / كلاسيكي"],
+["🎮","ألعاب وGaming","نيون وتباين رقمي","Gaming","#17152B","#A855F7","#27E0D4","Changa","Orbitron","تقني / حماسي"],
+["💻","تقنية وبرمجيات","واجهة بسيطة وألوان دقيقة","Tech","#111827","#38BDF8","#F3F4F6","Readex Pro","Space Grotesk","حديث / تقني"],
+["📱","تطبيق موبايل","ألوان واجهة قابلة للاستخدام","Mobile App","#4338CA","#A5B4FC","#FFFFFF","Tajawal","Inter","سهل / مباشر"],
+["🎬","بوستر فيلم","لوحة درامية وتباين سينمائي","Movie Poster","#101820","#E84855","#F2AA4C","Lalezar","Oswald","درامي / سينمائي"],
+["🎵","موسيقى وحفلات","ألوان قوية وتكوين تجريبي","Music","#27133D","#FF4D9D","#FCE7F3","Changa","Bebas Neue","حيوي / تجريبي"],
+["📺","يوتيوب وثمبنيل","ألوان ملفتة وعنوان مقروء","YouTube","#191919","#F95C4B","#FFFFFF","Changa","Anton","ملفت / عالي التباين"],
+["📣","سوشيال ميديا","نظام بصري متناسق للمنشورات","Social Media","#171616","#F95C4B","#FFFFFF","Cairo","Poppins","مرن / متناسق"],
+["🧴","منتجات وتغليف","ألوان قابلة للطباعة وملائمة للمنتج","Packaging","#36513D","#D9C6A5","#FFF9EF","Alexandria","DM Sans","مميز / عملي"],
+["🌱","منتج عضوي","ألوان طبيعية وملمس بسيط","Organic","#355E3B","#A8C686","#F5F1E6","Almarai","Lora","طبيعي / هادئ"],
+["✈️","سياحة وسفر","ألوان مشرقة وصور واسعة","Travel","#075985","#FBBF24","#F0F9FF","Tajawal","Lato","مغامر / منعش"],
+["🏋️","جيم ولياقة","ألوان حيوية وعناوين مكثفة","Fitness","#202020","#E63946","#F1F1F1","Changa","Oswald","قوي / نشيط"],
+["🐾","متجر حيوانات","ألوان ودودة ومبهجة","Pet Store","#5B4B8A","#F4A261","#FFF7E8","Cairo","Nunito","ودود / مرح"],
+["💐","زهور ومناسبات","ألوان رومانسية ناعمة","Florist","#754C78","#D9A7C7","#FFF8F4","El Messiri","Playfair Display","ناعم / أنيق"],
+["💍","أفراح ومجوهرات","ألوان فاخرة ومساحات راقية","Wedding","#3B2F2F","#D8C29D","#FFFDF8","Noto Naskh Arabic","Cormorant Garamond","راقي / رومانسي"],
+["🧑‍💼","سيرة ذاتية","ترتيب واضح ونبرة احترافية","CV","#202A44","#7C9CC5","#FFFFFF","Cairo","Inter","احترافي / بسيط"],
+["📰","مجلة ومقال","تسلسل طباعي وقراءة مريحة","Editorial","#2C2C2C","#B08D57","#FAF7F0","Amiri","Playfair Display","تحريري / كلاسيكي"],
+["🎁","هدايا","ألوان مبهجة وتكوين لطيف","Gifts","#7C2D5B","#F3B7D2","#FFF8FC","Tajawal","Quicksand","مرح / أنيق"],
+["🧳","براند شخصي","هوية متفردة وأسلوب متناسق","Personal Brand","#171616","#F95C4B","#F5F4F2","Cairo","Manrope","شخصي / معاصر"],
+["🏛️","جهات حكومية","ألوان رسمية ووضوح عالٍ","Government","#123B5D","#9CB7C9","#FFFFFF","Noto Kufi Arabic","Source Sans 3","رسمي / واضح"],
+["🎨","معرض فني","مساحة بيضاء وعناوين بسيطة","Art Gallery","#1B1B1B","#C9A7EB","#FAFAFA","Alexandria","DM Sans","فني / هادئ"],
+["🚗","سيارات","ألوان معدنية وخطوط قوية","Automotive","#161A1D","#C0C7CE","#F2F4F5","Cairo","Roboto Condensed","تقني / قوي"],
+["🏨","فنادق","ألوان راقية وتجربة هادئة","Hotel","#263238","#BCA57A","#F7F3EA","Noto Kufi Arabic","Cormorant Garamond","ضيافة / فاخر"],
+["🧑‍🍳","شيف ومطبخ","ألوان شهية وطابع حرفي","Chef","#3B2F2F","#D9A441","#FFF8E8","Changa","Roboto","حرفي / شهّي"],
+["🧼","منظفات","ألوان نظافة ونقاء","Cleaning","#075985","#7DD3FC","#F8FDFF","Tajawal","Open Sans","نظيف / مباشر"],
+["📦","شحن وتوصيل","ألوان واضحة وسريعة التمييز","Delivery","#1D4ED8","#F59E0B","#FFFFFF","Cairo","Roboto","سريع / موثوق"],
+["🧾","خدمات مالية","ألوان ثابتة ونبرة موثوقة","Finance","#123C32","#B7C9B0","#F7FAF7","IBM Plex Sans Arabic","Inter","موثوق / رسمي"],
+["🧵","حرف يدوية","ألوان ترابية وتفاصيل دافئة","Handmade","#6B4423","#D9B38C","#F8F0E4","El Messiri","Lora","حرفي / دافئ"]
+];
+let allPalettes=[],palettePage=0,activePaletteFilter="الكل",activeFontFilter="الأكثر استخدامًا",activeFontType="الكل",fontPage=0;
+const PAGE_SIZE=30;
+const FONT_PAGE_SIZE=24;
+function hexToHsl(hex){let r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;let max=Math.max(r,g,b),min=Math.min(r,g,b),h,s,l=(max+min)/2;if(max===min)h=s=0;else{let d=max-min;s=l>.5?d/(2-max-min):d/(max+min);switch(max){case r:h=(g-b)/d+(g<b?6:0);break;case g:h=(b-r)/d+2;break;case b:h=(r-g)/d+4;break;}h*=60}return[h,s*100,l*100]}
+function hslHex(h,s,l){h=((h%360)+360)%360;s/=100;l/=100;let c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,r=0,g=0,b=0;if(h<60){r=c;g=x}else if(h<120){r=x;g=c}else if(h<180){g=c;b=x}else if(h<240){g=x;b=c}else if(h<300){r=x;b=c}else{r=c;b=x}return"#"+[r,g,b].map(v=>Math.round((v+m)*255).toString(16).padStart(2,"0")).join("").toUpperCase()}
+function lum(hex){let v=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+function txt(hex){return lum(hex)>.48?"#171717":"#FFFFFF"}
+function buildPalettes(){allPalettes=seedPalettes.map((p,i)=>({name:p[0],colors:p[1],tag:p[2],desc:"لوحة مختارة مرجعية"}));let count=0;for(let i=0;i<seedPalettes.length;i++){let seed=seedPalettes[i],h=hexToHsl(seed[1][1])[0];for(let mode=0;mode<6;mode++){for(let k=0;k<10;k++){let base=(h+k*17+(i*11)+(mode*23))%360;let sat=34+((i*13+k*9+mode*7)%53);let light=18+((i*7+k*11+mode*13)%67);let h2=(base+(mode%3===0?28:mode%3===1?150:210))%360;let h3=(base+(mode%2===0?180:330))%360;let c1=hslHex(base,Math.min(80,sat-10),Math.max(8,Math.min(94,light+35)));let c2=hslHex(h2,Math.min(85,sat+5),Math.max(10,Math.min(88,light)));let c3=hslHex(h3,Math.min(95,sat+15),Math.max(12,Math.min(75,light-10)));let colors=[c1,c2,c3];let key=colors.join("");if(!allPalettes.some(p=>p.key===key)){allPalettes.push({name:`Harmony ${String(++count).padStart(4,"0")}`,colors,tag:["Analogous","Complementary","Triadic","Modern","Warm","Cool"][mode],desc:"تناسق مولّد حسابيًا من درجات اللون والتناغم"});}}}}}
+function toast(t){let e=document.getElementById("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),1400)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast("تم النسخ: "+t)}catch(e){toast("تعذر النسخ تلقائيًا")}}
+function renderPaletteFilters(){let root=document.getElementById("paletteFilters");root.innerHTML=categoryNames.map(n=>`<button class="${n===activePaletteFilter?"active":""}">${n}</button>`).join("");root.querySelectorAll("button").forEach(b=>b.onclick=()=>{activePaletteFilter=b.textContent;palettePage=0;renderPaletteFilters();renderPalettes()})}
+function renderPalettes(){let q=document.getElementById("search").value.trim().toLowerCase();let filtered=allPalettes.filter(p=>(activePaletteFilter==="الكل"||(p.tag+" "+p.name).includes(activePaletteFilter))&&(p.name+" "+p.tag+" "+p.desc+" "+p.colors.join(" ")).toLowerCase().includes(q));document.getElementById("paletteCount").textContent=`${filtered.length.toLocaleString("en-US")} لوحة`;let pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));palettePage=Math.min(palettePage,pages-1);let items=filtered.slice(palettePage*PAGE_SIZE,(palettePage+1)*PAGE_SIZE);let root=document.getElementById("paletteGrid");root.innerHTML=items.map((p,i)=>`<article class="card"><div class="swatches">${p.colors.map((c,j)=>`<div class="swatch" style="background:${c};color:${txt(c)}" data-color="${c}" title="اضغط لنسخ ${c}"><span>${[60,30,10][j]}%<br>${c}</span></div>`).join("")}</div><div class="titleline"><h3>${p.name}</h3><span class="tag">${p.tag}</span></div><div class="meta">${p.desc}</div><button class="btn copy-palette" data-i="${i}">نسخ أكواد 60 / 30 / 10</button></article>`).join("");root.querySelectorAll(".swatch").forEach(e=>e.onclick=()=>copy(e.dataset.color));root.querySelectorAll(".copy-palette").forEach((b,i)=>b.onclick=()=>copy(items[i].colors.map((c,j)=>`${[60,30,10][j]}% ${c}`).join(" | ")));document.getElementById("prev").disabled=palettePage===0;document.getElementById("next").disabled=palettePage>=pages-1}
+function loadFont(name){let id="font_"+name.replace(/[^a-z0-9]/gi,"");if(document.getElementById(id))return;let link=document.createElement("link");link.id=id;link.rel="stylesheet";link.href="https://fonts.googleapis.com/css2?family="+encodeURIComponent(name).replace(/%20/g,"+")+"&display=swap";document.head.appendChild(link)}
+function renderFontFilters(){
+ const opts=["الأكثر استخدامًا","الكل","عربي","English"];
+ const root=document.getElementById("fontFilters");
+ root.innerHTML=opts.map(x=>`<button class="${x===activeFontFilter?"active":""}">${x}</button>`).join("");
+ root.querySelectorAll("button").forEach(b=>b.onclick=()=>{activeFontFilter=b.textContent;fontPage=0;renderFontFilters();renderFonts()});
+ const types=["الكل","Sans Serif","Serif","Display","Handwriting","Monospace"];
+ const typeRoot=document.getElementById("fontTypeFilters");
+ typeRoot.innerHTML=types.map(x=>`<button class="${x===activeFontType?"active":""}">${x}</button>`).join("");
+ typeRoot.querySelectorAll("button").forEach(b=>b.onclick=()=>{activeFontType=b.textContent;fontPage=0;renderFontFilters();renderFonts()});
+}
+function renderFonts(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ let list=fonts.filter(f=>{
+  const languageOk=activeFontFilter==="الكل"||(activeFontFilter==="عربي"?(f[3]==="arabic"||f[3]==="both"):activeFontFilter==="English"?(f[3]==="latin"||f[3]==="both"):true);
+  const typeOk=activeFontType==="الكل"||f[5]===activeFontType;
+  return languageOk&&typeOk&&f.join(" ").toLowerCase().includes(q);
+ });
+ if(activeFontFilter==="الأكثر استخدامًا")list=list.filter(f=>f[4]!==undefined).sort((a,b)=>(a[4]||9999)-(b[4]||9999));
+ else list.sort((a,b)=>a[0].localeCompare(b[0],"en"));
+ document.getElementById("fontCount").textContent=`${list.length.toLocaleString("en-US")} عائلة خط`;
+ const root=document.getElementById("fontGrid");
+ const pages=Math.max(1,Math.ceil(list.length/FONT_PAGE_SIZE));fontPage=Math.min(fontPage,pages-1);
+ const pageItems=list.slice(fontPage*FONT_PAGE_SIZE,(fontPage+1)*FONT_PAGE_SIZE);
+ root.innerHTML=pageItems.map(f=>`<article class="card"><div class="fonttop"><h3>${f[0]}</h3><select aria-label="وزن الخط"><option value="400">Regular</option><option value="500">Medium</option><option value="700" selected>Bold</option><option value="800">Extra Bold</option></select></div><div class="sample" data-font="${f[0]}" style="font-family:'${f[0]}',sans-serif">${f[3]==="arabic"||f[3]==="both"?"تصميمك يبدأ بفكرة":"DESIGN STARTS WITH AN IDEA"}</div>${f[3]==="both"?`<div class="sample" data-font="${f[0]}" style="font-family:'${f[0]}',sans-serif;font-size:20px">DESIGN STARTS WITH AN IDEA</div>`:""}<div class="meta">${f[1]}<br>مناسب لـ: ${f[2]}<br><span class="tag">${f[3]==="both"?"عربي + لاتيني":f[3]==="arabic"?"يدعم العربية":"Latin / English"}</span>${f[5]?`<br>التصنيف: ${f[5]}`:""}${f[4]!==undefined?`<br><span class="tag">خط مختار شائع</span>`:""}</div><button class="btn" data-copy="${f[0]}">نسخ اسم الخط</button></article>`).join("");
+ root.querySelectorAll(".sample").forEach(e=>loadFont(e.dataset.font));
+ root.querySelectorAll("select").forEach(s=>s.onchange=()=>s.closest(".card").querySelectorAll(".sample").forEach(sample=>sample.style.fontWeight=s.value));
+ root.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy));
+ document.getElementById("fontPageInfo").textContent=`صفحة ${fontPage+1} من ${pages}`;document.getElementById("fontPrev").disabled=fontPage===0;document.getElementById("fontNext").disabled=fontPage>=pages-1;
+}
+function categoryLabel(category){
+ const map={"sans-serif":"Sans Serif","serif":"Serif","display":"Display","handwriting":"Handwriting","monospace":"Monospace"};
+ return map[String(category||"").toLowerCase()]||"Sans Serif";
+}
+async function loadFullFontCatalog(){
+ const status=document.getElementById("fontLoadStatus");
+ const sources=[
+  "https://api.fontsource.org/v1/fonts?type=google",
+  "https://cdn.jsdelivr.net/gh/fontsource/google-font-metadata@main/data/api-response.json"
+ ];
+ for(const url of sources){
+  try{
+   const res=await fetch(url,{cache:"force-cache"});if(!res.ok)continue;
+   const data=await res.json();const entries=Array.isArray(data)?data:(data.familyMetadataList||data.fonts||data.items||[]);
+   if(!Array.isArray(entries)||!entries.length)continue;
+   const byName=new Map(fonts.map(f=>[f[0].toLowerCase(),f]));
+   let accepted=0;
+   for(const item of entries){
+    const name=item.family||item.name||item.title;if(!name)continue;
+    if(item.type&&item.type!=="google")continue;
+    const subsets=item.subsets||[];
+    const arabic=subsets.includes("arabic"),latin=subsets.includes("latin")||subsets.includes("latin-ext");
+    if(!arabic&&!latin)continue;
+    const script=arabic&&latin?"both":arabic?"arabic":"latin";
+    const category=categoryLabel(item.category);
+    const description=category;
+    const use=category==="Display"?"عناوين وبوسترات":category==="Handwriting"?"لمسات كتابية":category==="Serif"?"عناوين ونصوص كلاسيكية":category==="Monospace"?"كود وتصميم تقني":"واجهات وبراندات";
+    const key=name.toLowerCase();
+    if(byName.has(key)){
+     const old=byName.get(key);
+     if(old[3]!==script){old[3]=old[3]==="both"||script==="both"||old[3]!==script?"both":script;}
+     old[1]=description;old[2]=use;old[5]=category;
+     continue;
+    }
+    const row=[name,description,use,script,undefined,category];fonts.push(row);byName.set(key,row);accepted++;
+   }
+   const curatedNames=new Set(featuredFonts.map(f=>f[0].toLowerCase()));
+   const curated=fonts.filter(f=>curatedNames.has(f[0].toLowerCase()));
+   const rest=fonts.filter(f=>!curatedNames.has(f[0].toLowerCase())).sort((a,b)=>a[0].localeCompare(b[0],"en"));
+   fonts=[...curated,...rest];fontCatalogLoaded=true;
+   const arabicCount=fonts.filter(f=>f[3]==="arabic"||f[3]==="both").length;
+   const latinCount=fonts.filter(f=>f[3]==="latin"||f[3]==="both").length;
+   status.textContent=`تم تحميل ${fonts.length.toLocaleString("en-US")} عائلة مفتوحة من Google Fonts؛ ${arabicCount.toLocaleString("en-US")} تدعم العربية و${latinCount.toLocaleString("en-US")} تدعم اللاتينية. استخدم تصنيف الخط لتصفية المكتبة. يلزم الإنترنت للمعاينة.`;
+   renderFonts();return;
+  }catch(err){/* Try the static catalog fallback. */}
+ }
+ status.textContent="تعذر تحميل الفهرس الكامل حاليًا؛ تظهر الخطوط المختارة مبدئيًا. جرّب تحديث الصفحة مع اتصال بالإنترنت.";
+}
+function renderPairs(){document.getElementById("pairGrid").innerHTML=pairs.map(p=>`<article class="card"><div class="preview"><h3 style="font-family:'${p[1]}',serif">${p[0]}</h3><p style="font-family:'${p[2]}',sans-serif">نص تجريبي يوضح شكل الخط مع العنوان. اختر التنسيق حسب شخصية مشروعك ووضوح القراءة.</p></div><div class="titleline"><h3>${p[0]}</h3><span class="tag">${p[1]} + ${p[2]}</span></div><div class="meta">${p[3]}</div><button class="btn" data-pair="${p[1]}|${p[2]}">نسخ أسماء الخطوط</button></article>`).join("");document.querySelectorAll("[data-pair]").forEach(b=>b.onclick=()=>copy("العنوان: "+b.dataset.pair.split("|")[0]+" | النص: "+b.dataset.pair.split("|")[1]));pairs.forEach(p=>{loadFont(p[1]);loadFont(p[2])})}
+function renderUses(){
+ document.getElementById("catGrid").innerHTML=uses.map((u,i)=>`<article class="card category"><div><div class="emoji">${u[0]}</div><h3>${u[1]}</h3><p>${u[2]}</p><span class="tag">${u[3]}</span></div><button class="btn" data-category="${i}">اعرض تنسيقات ${u[1]}</button></article>`).join("");
+ document.querySelectorAll("[data-category]").forEach(b=>b.onclick=()=>showCategory(Number(b.dataset.category)));
+}
+function showCategory(index){
+ const u=uses[index],root=document.getElementById("categoryDetail");
+ const colors=[u[4],u[5],u[6]];
+ const variants=[
+  {name:"التنسيق الأساسي 60 / 30 / 10",c:colors},
+  {name:"نسخة فاتحة",c:[lightenHex(colors[0],.25),lightenHex(colors[1],.18),colors[2]]},
+  {name:"نسخة داكنة",c:[darkenHex(colors[0],.28),darkenHex(colors[1],.25),colors[2]]},
+  {name:"نسخة بديلة بلمسة accent",c:[colors[2],colors[0],colors[1]]}
+ ];
+ root.hidden=false;
+ root.innerHTML=`<div class="head"><div><h2>${u[0]} ${u[1]} — دليل التنسيق</h2><p>لوحات ألوان مقترحة + تركيبات خطوط + أسلوب بصري يناسب المجال.</p></div><button id="closeCategory" class="btn" style="width:auto">إغلاق</button></div><div class="tip"><strong>اتجاه التصميم:</strong> ${u[10]} — ${u[2]}<br><strong>قاعدة 60 / 30 / 10:</strong> اللون الأول للخلفية والمساحات الكبيرة، الثاني للعناصر الثانوية، والثالث للتفاصيل والأزرار.</div><h3>تنسيقات الألوان</h3><div class="detail-palettes">${variants.map(v=>`<div class="detail-palette"><strong>${v.name}</strong><div class="bars">${v.c.map(c=>`<span style="background:${c}" title="${c}"></span>`).join("")}</div>${v.c.map((c,j)=>`<code>${["60%","30%","10%"][j]} · ${c} <button data-copy="${c}" style="width:auto;padding:2px 6px">نسخ</button></code>`).join("")}</div>`).join("")}</div><h3>تركيبات الخطوط المناسبة</h3><div class="font-recs">${[[u[7],u[8],"تركيبة أساسية"],[u[7],"Noto Sans Arabic","بديل عربي واضح"],["Cairo","Poppins","تركيبة عصرية"],["Tajawal","Montserrat","تركيبة مرنة"],["Changa","Roboto","عناوين قوية"],["Alexandria","Inter","واجهة حديثة"]].map(f=>`<div class="font-rec"><span class="tag">${f[2]}</span><div class="sample" style="font-family:'${f[0]}',sans-serif">عنوان ${u[1]}</div><p style="font-family:'${f[1]}',sans-serif">نص توضيحي تجريبي لاختبار القراءة والتوازن بين الخطين.</p><strong>${f[0]} + ${f[1]}</strong><button class="btn" data-copy="${f[0]} + ${f[1]}">نسخ أسماء الخطوط</button></div>`).join("")}</div><p class="tip" style="margin-top:15px">ملاحظة: اختبر الألوان على صور المنتج وشاشة الهاتف، وتأكد من وضوح النص والتباين قبل اعتماد الهوية.</p>`;
+ root.scrollIntoView({behavior:"smooth",block:"start"});
+ document.getElementById("closeCategory").onclick=()=>{root.hidden=true};
+ root.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy));
+ root.querySelectorAll(".sample").forEach(e=>{let fam=e.style.fontFamily.replace(/['"]/g,"").split(",")[0];loadFont(fam)});
+}
+function lightenHex(hex,amount){return mixHex(hex,"#FFFFFF",amount)}
+function darkenHex(hex,amount){return mixHex(hex,"#000000",amount)}
+function mixHex(a,b,t){const A=a.match(/[A-Fa-f0-9]{2}/g).slice(0,3).map(x=>parseInt(x,16)),B=b.match(/[A-Fa-f0-9]{2}/g).slice(0,3).map(x=>parseInt(x,16));return "#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join("").toUpperCase()}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));document.getElementById(b.dataset.view).classList.add("active");document.getElementById("search").value="";renderPalettes();renderFonts()});
+document.getElementById("search").addEventListener("input",()=>{palettePage=0;fontPage=0;renderPalettes();renderFonts()});document.getElementById("prev").onclick=()=>{palettePage--;renderPalettes()};document.getElementById("next").onclick=()=>{palettePage++;renderPalettes()};document.getElementById("fontPrev").onclick=()=>{fontPage--;renderFonts()};document.getElementById("fontNext").onclick=()=>{fontPage++;renderFonts()};
+buildPalettes();renderPaletteFilters();renderFontFilters();renderPalettes();renderFonts();renderPairs();renderUses();loadFullFontCatalog();
+</script></main></div></body></html>
